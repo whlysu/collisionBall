@@ -1,0 +1,232 @@
+:root {
+  color-scheme: dark;
+  --cyan: #23f7ff;
+  --pink: #ff3df2;
+  --green: #77ff96;
+  --yellow: #fff06a;
+  --glass: rgba(5, 12, 28, 0.58);
+  --border: rgba(96, 244, 255, 0.42);
+  --text: #e9fbff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 61, 242, 0.16), transparent 30%),
+    radial-gradient(circle at 80% 10%, rgba(35, 247, 255, 0.14), transparent 28%),
+    linear-gradient(135deg, #02040e 0%, #07111f 46%, #12031b 100%);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(35, 247, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 61, 242, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, black 20%, transparent 82%);
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  content: "";
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+  mix-blend-mode: overlay;
+}
+
+.lab-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#neon-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  cursor: crosshair;
+}
+
+.panel {
+  position: fixed;
+  z-index: 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(135deg, rgba(35, 247, 255, 0.16), transparent 32%),
+    linear-gradient(315deg, rgba(255, 61, 242, 0.14), transparent 38%),
+    var(--glass);
+  box-shadow:
+    0 0 22px rgba(35, 247, 255, 0.18),
+    inset 0 0 28px rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(16px);
+}
+
+.panel::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hud {
+  top: 22px;
+  left: 22px;
+  width: min(330px, calc(100vw - 44px));
+  padding: 20px 22px 22px;
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-shadow: 0 0 14px rgba(35, 247, 255, 0.95);
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(22px, 3.4vw, 32px);
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  text-shadow:
+    0 0 16px rgba(35, 247, 255, 0.7),
+    2px 2px 0 rgba(255, 61, 242, 0.8);
+}
+
+dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(96, 244, 255, 0.16);
+}
+
+dl div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+dt {
+  color: rgba(233, 251, 255, 0.68);
+  font-size: 13px;
+}
+
+dd {
+  margin: 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px currentColor;
+}
+
+.controls {
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 20px 4px 20px 4px;
+}
+
+button {
+  min-width: 104px;
+  padding: 12px 16px;
+  border: 1px solid rgba(35, 247, 255, 0.6);
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, rgba(35, 247, 255, 0.24), rgba(255, 61, 242, 0.22)),
+    rgba(2, 4, 14, 0.7);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 0 16px rgba(35, 247, 255, 0.16),
+    inset 0 0 14px rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+button:hover {
+  border-color: rgba(255, 61, 242, 0.9);
+  box-shadow:
+    0 0 22px rgba(255, 61, 242, 0.38),
+    0 0 34px rgba(35, 247, 255, 0.2),
+    inset 0 0 18px rgba(255, 255, 255, 0.09);
+  transform: translateY(-2px) scale(1.02);
+}
+
+button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+#explode-btn {
+  border-color: rgba(255, 240, 106, 0.74);
+  color: #fff9c9;
+  text-shadow: 0 0 10px rgba(255, 240, 106, 0.75);
+}
+
+@media (max-width: 700px) {
+  .hud {
+    top: 14px;
+    left: 14px;
+    padding: 16px;
+  }
+
+  .controls {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  button {
+    min-width: 0;
+    flex: 1;
+    padding: 11px 10px;
+    font-size: 13px;
+  }
+}

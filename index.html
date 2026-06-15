@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>霓虹弹力球实验室</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="lab-shell">
+    <canvas id="neon-canvas" aria-label="霓虹弹力球实验室动画画布"></canvas>
+
+    <section class="hud panel" aria-label="实时数据">
+      <p class="eyebrow">NEON LAB TELEMETRY</p>
+      <h1>霓虹弹力球实验室</h1>
+      <dl>
+        <div>
+          <dt>当前小球数量</dt>
+          <dd><span id="ball-count">50</span></dd>
+        </div>
+        <div>
+          <dt>FPS</dt>
+          <dd><span id="fps">0</span></dd>
+        </div>
+        <div>
+          <dt>碰撞次数</dt>
+          <dd><span id="collision-count">0</span></dd>
+        </div>
+        <div>
+          <dt>鼠标坐标</dt>
+          <dd><span id="mouse-position">--, --</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="controls panel" aria-label="实验控制">
+      <button id="toggle-btn" type="button">暂停</button>
+      <button id="reset-btn" type="button">重置</button>
+      <button id="explode-btn" type="button">爆炸效果</button>
+    </section>
+  </main>
+
+  <script src="sctipt.js"></script>
+</body>
+</html>
